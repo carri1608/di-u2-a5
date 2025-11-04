@@ -1,12 +1,11 @@
 export default function Clock({ time }) {
     let hours = time.getHours();
+    let diaNoche = "day"
     if (hours >= 0 && hours <= 6) {
-      document.getElementById('time').className = 'night';
-    } else {
-      document.getElementById('time').className = 'day';
-    }
+      diaNoche = "night"
+    } 
     return (
-      <h1 id="time">
+      <h1 className={diaNoche}>
         {time.toLocaleTimeString()}
       </h1>
     );
